@@ -108,7 +108,6 @@ class Train(commands.Cog):
         #convert to gguf for llama on ROCm
         merged.convert_gguf()
         on_log("model.gguf created")
-        self.sent = None
 
         #REMEMBER TO REBIND SELF.SENT
 
@@ -168,28 +167,28 @@ class Train(commands.Cog):
         resetPrimaryDatabase = False
         resetOutputDatabase = True
         print(f"setting up pre train qLora data, limit={historyLimit}, reset output={resetOutputDatabase}")
-        await self._set_up_data(ctx, historyLimit, resetPrimaryDatabase, resetOutputDatabase)
-
-        # a normal channel message can still be edited after 15 minutes
-        await self.sent.edit(content="pretrained data ready, training started")
-
-        loop = asyncio.get_running_loop()
-
-        def on_log(msg: str):
-            last_line = msg.split("\n")[-1]
-            if last_line:
-                asyncio.run_coroutine_threadsafe(self.sent.edit(content=last_line), loop)
-
-        # await asyncio.to_thread(self._train_model_after_persona, on_log)
-        # self.sent = None
-        #
         try:
+            await self._set_up_data(ctx, historyLimit, resetPrimaryDatabase, resetOutputDatabase)
+
+            # a normal channel message can still be edited after 15 minutes
+            await self.sent.edit(content="pretrained data ready, training started")
+
+            loop = asyncio.get_running_loop()
+
+            def on_log(msg: str):
+                last_line = msg.split("\n")[-1]
+                if last_line:
+                    asyncio.run_coroutine_threadsafe(self.sent.edit(content=last_line), loop)
+
+            # await asyncio.to_thread(self._train_model_after_persona, on_log)
+            # self.sent = None
+            #
             await asyncio.to_thread(self._train_model_after_persona, on_log)
         except Exception:
             await ctx.channel.send(f"❌ {ctx.author.mention} training failed for {waifuTarget.display_name}.")
             raise
         else:
-            await ctx.channel.send(f"✅ {ctx.author.mention} training for {waifuTarget.display_name} is complete!/nLaunch by using: summon + your waifu name./nThis may take a minute or two")
+            await ctx.channel.send(f"✅ {ctx.author.mention} training for {waifuTarget.display_name} is complete!\nLaunch by using: summon + your waifu name.\nThis may take a minute or two")
         finally:
             self.sent = None
 
