@@ -1,7 +1,6 @@
 # HaremBot
 
-This is a Discord Bot that collects past messages sent by members in a Discord server and then trains an AI persona based on whoever was chosen from that pool of members
-The trained Persona will then be available as a .gguf file, which is hosted on a llama-server. Users can interact with the model by texting on the designated Discord text channel. This model will appear as the targeted user by using webhooks to impart their display name and profile picture.
+This is a Discord Bot that collects past messages sent by members in a Discord server and then trains an AI persona based on whoever was chosen from that pool of members. The trained Persona will then be available as a .gguf file, which is hosted on a llama-server. Users can interact with the model by texting on the designated Discord text channel. This model will appear as the targeted user by using webhooks to impart their display name and profile picture.
 
 ## Setup
 
