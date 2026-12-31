@@ -25,7 +25,7 @@ def upload_huggingface_repo():
         repo_type="dataset",
     )
     api.upload_file(
-        path_or_fileobj=f"{PROJECT_ROOT}/utils/TrainModel.py",
+        path_or_fileobj=f"{PROJECT_ROOT}/utils/PersonaCreation/TrainModel.py",
         path_in_repo="utils/TrainModel.py",
         repo_id=repo_id,
         repo_type="dataset",
